@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método EIXO™</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #fff; color: #1a1a1a; line-height: 1.7; }
+        .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero { background: #0d0d0d; color: #fff; padding: 80px 0 60px; text-align: center; }
+        .hero .badge { display: inline-block; background: rgba(201,168,76,0.15); color: #C9A84C; border: 1px solid rgba(201,168,76,0.3); padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+        .hero h1 { font-size: 36px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+        .hero h1 span { color: #C9A84C; }
+        .hero .sub { font-size: 17px; color: #bbb; max-width: 520px; margin: 0 auto 32px; }
+        .hero .highlight-box { display: inline-block; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); border-radius: 8px; padding: 12px 28px; margin-bottom: 32px; color: #C9A84C; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; }
+        .btn { display: inline-block; background: #C9A84C; color: #0d0d0d; padding: 16px 40px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.5px; transition: all 0.2s; border: none; cursor: pointer; }
+        .btn:hover { background: #d4b55a; transform: translateY(-1px); }
+
+        /* Sections */
+        section { padding: 64px 0; }
+        section.bg-light { background: #f8f8f8; }
+        section.bg-dark { background: #0d0d0d; color: #fff; }
+
+        h2 { font-size: 26px; font-weight: 700; margin-bottom: 32px; color: #0d0d0d; }
+        .bg-dark h2 { color: #fff; }
+
+        /* Pain points */
+        .pain-list { list-style: none; }
+        .pain-list li { padding: 10px 0 10px 28px; position: relative; color: #444; font-size: 15px; }
+        .pain-list li::before { content: "•"; position: absolute; left: 0; color: #C9A84C; font-weight: 700; }
+
+        /* EIXO Cards */
+        .eixo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .eixo-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 28px; border-top: 3px solid #C9A84C; }
+        .eixo-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #0d0d0d; }
+        .eixo-card h3 span { color: #C9A84C; font-size: 28px; }
+        .eixo-card ul { list-style: none; }
+        .eixo-card ul li { font-size: 14px; color: #555; padding: 4px 0; padding-left: 18px; position: relative; }
+        .eixo-card ul li::before { content: "✔"; position: absolute; left: 0; color: #C9A84C; font-size: 12px; }
+
+        /* Deliverables */
+        .deliver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .deliver-item { background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 20px; text-align: center; }
+        .deliver-icon { margin-bottom: 12px; }
+        .deliver-icon svg { width: 36px; height: 36px; }
+        .deliver-item h4 { font-size: 15px; font-weight: 700; color: #0d0d0d; margin-bottom: 4px; }
+        .deliver-item p { font-size: 13px; color: #777; }
+
+        /* Diferencial */
+        .diff-text { font-size: 16px; color: #444; max-width: 600px; }
+        .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+        .diff-grid span { font-size: 14px; color: #555; padding: 6px 0 6px 20px; position: relative; }
+        .diff-grid span::before { content: "✔"; position: absolute; left: 0; color: #C9A84C; font-size: 12px; }
+
+        /* Para quem */
+        .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .audience-grid span { font-size: 14px; color: #555; padding: 6px 0 6px 20px; position: relative; }
+        .audience-grid span::before { content: "✔"; position: absolute; left: 0; color: #C9A84C; font-size: 12px; }
+
+        /* Não é para */
+        .not-for { list-style: none; }
+        .not-for li { font-size: 15px; color: #888; padding: 6px 0 6px 24px; position: relative; }
+        .not-for li::before { content: "✘"; position: absolute; left: 0; color: #C9A84C; font-size: 13px; }
+
+        /* Resultados */
+        .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .results-grid span { font-size: 14px; color: #555; padding: 6px 0 6px 20px; position: relative; }
+        .results-grid span::before { content: "✔"; position: absolute; left: 0; color: #C9A84C; font-size: 12px; }
+
+        /* Investimento */
+        .invest-card { background: #fff; border: 2px solid #C9A84C; border-radius: 12px; padding: 40px; text-align: center; max-width: 420px; margin: 0 auto; }
+        .invest-card .price { font-size: 42px; font-weight: 800; color: #0d0d0d; }
+        .invest-card .installments { font-size: 15px; color: #777; margin-bottom: 24px; }
+        .invest-card ul { list-style: none; text-align: left; margin-bottom: 28px; }
+        .invest-card ul li { font-size: 14px; color: #555; padding: 5px 0 5px 22px; position: relative; }
+        .invest-card ul li::before { content: "✔"; position: absolute; left: 0; color: #C9A84C; font-size: 12px; }
+
+        /* Vagas */
+        .vagas-text { font-size: 16px; color: #ccc; max-width: 520px; margin: 0 auto 24px; }
+
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid #e8e8e8; padding: 20px 0; }
+        .faq-item h4 { font-size: 16px; font-weight: 700; color: #0d0d0d; margin-bottom: 8px; }
+        .faq-item p { font-size: 14px; color: #666; }
+
+        /* Footer CTA */
+        .cta-final { font-size: 18px; font-weight: 600; color: #fff; max-width: 560px; margin: 0 auto 24px; line-height: 1.5; }
+
+        @media (max-width: 600px) {
+            .eixo-grid, .deliver-grid, .diff-grid, .audience-grid, .results-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 28px; }
+            .invest-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+    <div class="container">
+        <div class="badge">MÉTODO EIXO™</div>
+        <h1>O Método EIXO não ensina um modelo de crescimento, <span>ele constrói o seu.</span></h1>
+        <p class="sub">Um processo estratégico, personalizado e individual para empresários, especialistas, consultores e profissionais que desejam estruturar sua marca, organizar sua operação comercial e criar um crescimento sustentável.</p>
+        <div class="highlight-box">100% Personalizado &nbsp;•&nbsp; Formato 1:1 &nbsp;•&nbsp; Acompanhamento por 90 dias</div>
+        <br>
+        <a href="https://link.infinitepay.io/pedroenrriqe/VC1DLUMtUg-eX7rhFXVUJ-5000,00" class="btn">QUERO ME CANDIDATAR</a>
+    </div>
+</header>
+
+<!-- Dor -->
+<section>
+    <div class="container">
+        <p style="font-size:18px;font-weight:600;color:#0d0d0d;margin-bottom:16px;">Você sente que sua empresa tem potencial para crescer, mas falta direção?</p>
+        <p style="font-size:15px;color:#666;margin-bottom:20px;">Muitos profissionais enfrentam o mesmo cenário:</p>
+        <ul class="pain-list">
+            <li>A comunicação não reflete o valor que entregam</li>
+            <li>Os serviços não estão organizados</li>
+            <li>Não existe uma jornada clara para o cliente</li>
+            <li>O atendimento acontece sem processo</li>
+            <li>As vendas dependem exclusivamente de indicações</li>
+            <li>O crescimento parece acontecer por acaso</li>
+        </ul>
+        <p style="font-size:15px;color:#0d0d0d;font-weight:600;margin-top:20px;">O problema raramente é falta de capacidade. Na maioria das vezes, falta estrutura. Foi para isso que o Método EIXO foi criado.</p>
+    </div>
+</section>
+
+<!-- O que é -->
+<section class="bg-light">
+    <div class="container">
+        <h2>O que é o Método EIXO</h2>
+        <p style="font-size:15px;color:#444;">O Método EIXO é uma metodologia de estruturação de marcas e negócios desenvolvida para organizar os pilares que sustentam o crescimento de uma empresa. Durante 90 dias, trabalhamos juntos na construção da sua estratégia, posicionamento, ofertas e operação comercial. Não é uma mentoria em grupo, não é um curso gravado e não é uma consultoria genérica. É um processo construído exclusivamente para a realidade do seu negócio.</p>
+    </div>
+</section>
+
+<!-- EIXO -->
+<section>
+    <div class="container">
+        <h2>Como funciona</h2>
+        <div class="eixo-grid">
+            <div class="eixo-card">
+                <h3><span>E</span> • ESSÊNCIA</h3>
+                <p style="font-size:13px;color:#888;margin-bottom:10px;">A base estratégica da sua marca.</p>
+                <ul>
+                    <li>Posicionamento</li>
+                    <li>Diferenciais competitivos</li>
+                    <li>Público-alvo</li>
+                    <li>Proposta de valor</li>
+                    <li>Narrativa da marca</li>
+                </ul>
+            </div>
+            <div class="eixo-card">
+                <h3><span>I</span> • IDENTIDADE</h3>
+                <p style="font-size:13px;color:#888;margin-bottom:10px;">Estratégia que vira percepção real.</p>
+                <ul>
+                    <li>Comunicação</li>
+                    <li>Linguagem</li>
+                    <li>Tom de voz</li>
+                    <li>Autoridade</li>
+                    <li>Presença digital</li>
+                </ul>
+            </div>
+            <div class="eixo-card">
+                <h3><span>X</span> • EXPERIÊNCIA</h3>
+                <p style="font-size:13px;color:#888;margin-bottom:10px;">A jornada do cliente organizada do início ao fim.</p>
+                <ul>
+                    <li>Descoberta</li>
+                    <li>Relacionamento</li>
+                    <li>Conversão</li>
+                    <li>Entrega</li>
+                    <li>Fidelização</li>
+                </ul>
+            </div>
+            <div class="eixo-card">
+                <h3><span>O</span> • OFERTA</h3>
+                <p style="font-size:13px;color:#888;margin-bottom:10px;">Seus produtos e serviços ganham estrutura e clareza.</p>
+                <ul>
+                    <li>Esteira de produtos</li>
+                    <li>Organização das ofertas</li>
+                    <li>Produtos de entrada</li>
+                    <li>Produtos principais</li>
+                    <li>Produtos premium</li>
+                    <li>Estratégias de recorrência</li>
+                </ul>
+            </div>
+        </div>
+        <div style="background:#0d0d0d;border-radius:10px;padding:28px;margin-top:28px;text-align:center;">
+            <p style="color:#C9A84C;font-size:14px;font-weight:700;letter-spacing:1px;margin-bottom:12px;">RESULTADO</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;">
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Processo comercial</span>
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Prospecção</span>
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Atendimento</span>
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Conversão</span>
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Organização operacional</span>
+                <span style="font-size:14px;color:#ccc;padding:6px 0 6px 20px;position:relative;"><span style="position:absolute;left:0;color:#C9A84C;">✔</span> Plano de crescimento</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Entregáveis -->
+<section class="bg-light">
+    <div class="container">
+        <h2>O que você recebe</h2>
+        <div class="deliver-grid">
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+                <h4>Diagnóstico Estratégico</h4><p>Análise completa da sua marca e negócio.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg></div>
+                <h4>Posicionamento de Mercado</h4><p>Clareza sobre quem você é e como deve ser percebido.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><rect x="3" y="7" width="18" height="14" rx="1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/></svg></div>
+                <h4>Estruturação da Marca</h4><p>Organização da comunicação e presença digital.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="12" cy="10" r="6"/><path d="M12 4v2M12 14v2M7.5 7.5l1.5 1.5M15 9l1.5-1.5M7.5 12.5l1.5-1.5M15 11l1.5 1.5"/></svg></div>
+                <h4>Jornada do Cliente</h4><p>Mapeamento da experiência do primeiro contato à fidelização.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+                <h4>Esteira de Produtos e Serviços</h4><p>Estruturação das soluções que sua empresa oferece.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><rect x="3" y="12" width="4" height="8" rx="0.5"/><rect x="10" y="7" width="4" height="13" rx="0.5"/><rect x="17" y="3" width="4" height="17" rx="0.5"/></svg></div>
+                <h4>Processo Comercial</h4><p>Organização da prospecção, atendimento e conversão.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polygon points="12,4 14,10 20,10 15,14 17,20 12,16 7,20 9,14 4,10 10,10"/></svg></div>
+                <h4>Plano de Crescimento</h4><p>Roadmap estratégico para os próximos passos da marca.</p>
+            </div>
+            <div class="deliver-item">
+                <div class="deliver-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <h4>Acompanhamento Individual</h4><p>Suporte e direcionamento ao longo dos 90 dias.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personalizado -->
+<section>
+    <div class="container">
+        <p style="font-size:16px;font-weight:600;color:#0d0d0d;margin-bottom:12px;">Um processo feito para você.</p>
+        <p style="font-size:15px;color:#444;">O Método EIXO não utiliza modelos prontos. Cada negócio possui objetivos diferentes, públicos diferentes, desafios diferentes e oportunidades diferentes. Por isso, cada projeto é desenvolvido individualmente. Você não entra em uma turma, você não recebe uma estratégia genérica. Você recebe um plano construído para a sua realidade.</p>
+    </div>
+</section>
+
+<!-- Diferencial -->
+<section class="bg-light">
+    <div class="container">
+        <h2>O que torna o Método EIXO diferente</h2>
+        <p class="diff-text">Enquanto muitos profissionais trabalham apenas a comunicação, nós estruturamos a empresa por trás dela. Não olhamos apenas para Instagram. Olhamos para posicionamento, oferta, jornada do cliente, processo comercial, atendimento, conversão e crescimento. Porque uma marca forte sem estrutura continua tendo dificuldade para crescer.</p>
+    </div>
+</section>
+
+<!-- Para quem -->
+<section>
+    <div class="container">
+        <h2>Para quem é</h2>
+        <div class="audience-grid">
+            <span>Consultores</span>
+            <span>Empresários</span>
+            <span>Palestrantes</span>
+            <span>Especialistas</span>
+            <span>Profissionais liberais</span>
+            <span>Prestadores de serviço</span>
+            <span>Negócios que desejam crescer com mais clareza e previsibilidade</span>
+        </div>
+    </div>
+</section>
+
+<!-- Não é para -->
+<section class="bg-light">
+    <div class="container">
+        <h2>Não é para você se</h2>
+        <ul class="not-for">
+            <li>Busca uma fórmula pronta</li>
+            <li>Procura apenas alguém para postar conteúdo</li>
+            <li>Não pretende implementar mudanças</li>
+            <li>Quer resultados sem construção de processo</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Resultados -->
+<section>
+    <div class="container">
+        <h2>Resultados esperados</h2>
+        <div class="results-grid">
+            <span>Posicionamento claro</span>
+            <span>Comunicação alinhada</span>
+            <span>Esteira de produtos estruturada</span>
+            <span>Jornada do cliente organizada</span>
+            <span>Processo comercial definido</span>
+            <span>Estratégia de crescimento documentada</span>
+            <span>Mais clareza para tomar decisões</span>
+            <span>Uma marca preparada para escalar</span>
+        </div>
+    </div>
+</section>
+
+<!-- Investimento -->
+<section class="bg-light">
+    <div class="container">
+        <h2>Investimento</h2>
+        <div class="invest-card">
+            <p style="font-size:13px;color:#C9A84C;font-weight:600;letter-spacing:1px;margin-bottom:8px;">MÉTODO EIXO™</p>
+            <p class="price">R$ 5.000</p>
+            <p class="installments">Em até 12x no cartão</p>
+            <ul>
+                <li>Acompanhamento individual</li>
+                <li>Diagnóstico estratégico</li>
+                <li>Estruturação da marca</li>
+                <li>Organização comercial</li>
+                <li>Plano de crescimento</li>
+                <li>Implementação assistida</li>
+            </ul>
+            <a href="https://link.infinitepay.io/pedroenrriqe/VC1DLUMtUg-eX7rhFXVUJ-5000,00" class="btn">QUERO CONSTRUIR MEU EIXO</a>
+        </div>
+    </div>
+</section>
+
+<!-- Vagas -->
+<section class="bg-dark">
+    <div class="container" style="text-align:center;">
+        <h2>Vagas limitadas</h2>
+        <p class="vagas-text">Para garantir acompanhamento próximo e personalização real, o Método EIXO atende apenas alguns projetos por ciclo. Cada cliente recebe atenção direta durante todo o processo. Não trabalhamos com escala, trabalhamos com transformação.</p>
+        <a href="https://link.infinitepay.io/pedroenrriqe/VC1DLUMtUg-eX7rhFXVUJ-5000,00" class="btn">QUERO CONSTRUIR MEU EIXO</a>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section>
+    <div class="container">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq-item"><h4>Isso é uma mentoria?</h4><p>Não. O Método EIXO é um processo estratégico individual, desenvolvido especificamente para a realidade do seu negócio.</p></div>
+        <div class="faq-item"><h4>Vou receber aulas gravadas?</h4><p>Não. Todo o trabalho acontece através de acompanhamento, diagnóstico, reuniões e construção prática da estratégia.</p></div>
+        <div class="faq-item"><h4>Quanto tempo dura?</h4><p>O programa possui duração de 90 dias.</p></div>
+        <div class="faq-item"><h4>Preciso ter uma empresa já estruturada?</h4><p>Não. O método funciona tanto para quem está começando quanto para quem deseja reorganizar e crescer.</p></div>
+        <div class="faq-item"><h4>Vocês fazem a implementação?</h4><p>Sim. O acompanhamento inclui direcionamento e construção prática das estratégias definidas durante o projeto.</p></div>
+        <div class="faq-item"><h4>O Método EIXO serve para qualquer segmento?</h4><p>Atendemos principalmente especialistas, consultores, empresários, palestrantes e prestadores de serviço.</p></div>
+    </div>
+</section>
+
+<!-- CTA Final -->
+<section class="bg-dark" style="text-align:center;">
+    <div class="container">
+        <p class="cta-final">Sua empresa não precisa de mais informação, ela precisa de estrutura. O Método EIXO não ensina um modelo de crescimento, ele constrói o seu.</p>
+        <a href="https://link.infinitepay.io/pedroenrriqe/VC1DLUMtUg-eX7rhFXVUJ-5000,00" class="btn">QUERO ME CANDIDATAR AO MÉTODO EIXO</a>
+    </div>
+</section>
+
+</body>
+</html>
